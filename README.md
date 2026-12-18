@@ -1,5 +1,11 @@
 # dsh-go ⇄ Termux 无 SSH 互通桥
 
+[![GitHub stars](https://img.shields.io/github/stars/tsjy-cpu/dsh-go-termux-bridge?style=flat-square)](https://github.com/tsjy-cpu/dsh-go-termux-bridge/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20aarch64-blue.svg)]()
+[![DSH](https://img.shields.io/badge/DSH-0.3.x-6f42c1.svg)]()
+[English](README.en.md) | 中文
+
 在 **dsh-go（本机引擎，proot Ubuntu）** 与 **Termux** 之间建立双向命令通道：
 
 - 不需要 SSH，不需要 root，不需要开端口
@@ -236,3 +242,7 @@ git add -A && git commit -m "..." && git push
 ```bash
 dsh plugin --profile web add dsh-go-termux-bridge
 ```
+
+---
+
+如果这个项目帮到你，点个 **Star** ⭐ 支持一下；有使用问题或建议欢迎开 Issue。
