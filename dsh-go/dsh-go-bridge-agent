@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# 在 dsh-go 的 Ubuntu 里常驻：执行 /sdcard/Download/DSH-Go/bridge/go/*.req
+# 单实例（flock），由 local-bridge-agent 插件随引擎启动
+B=/sdcard/Download/DSH-Go/bridge
+mkdir -p "$B"/{go,gooutbox,log}
+exec 9>/tmp/dsh-go-bridge-agent.lock
+if ! flock -n 9; then
+  echo "[go-agent] already running, exit $(date '+%F %T')" >> "$B/log/go-agent.log"
+  exit 0
+fi
+echo "[go-agent] pid=$$ $(date '+%F %T')" >> "$B/log/go-agent.log"
+while :; do
+  for f in "$B"/go/*.req; do
+    [ -e "$f" ] || continue
+    id="${f##*/}"; id="${id%.req}"
+    mv "$f" "$B/go/$id.run" 2>/dev/null || continue
+    ( timeout -k 5 60 bash "$B/go/$id.run" ) > "$B/gooutbox/$id.out" 2>&1
+    printf '%s' "$?" > "$B/gooutbox/$id.rc"
+    rm -f "$B/go/$id.run"
+  done
+  sleep 1
+done

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# dshx '任意 Termux 命令'  —— 在 dsh-go 的终端/AI 里直接操纵 Termux
+# 环境变量 DSHX_WAIT 可改最长等待秒数（默认 1800）
+B=/sdcard/Download/DSH-Go/bridge
+mkdir -p "$B"/{inbox,outbox}
+id="$(date +%s)-$RANDOM"
+printf '%s\n' "$*" > "$B/inbox/$id.req"
+WAIT="${DSHX_WAIT:-1800}"
+loops=$(( WAIT * 10 / 3 ))
+for _ in $(seq 1 "$loops"); do
+  if [ -f "$B/outbox/$id.rc" ]; then
+    cat "$B/outbox/$id.out"
+    rc="$(cat "$B/outbox/$id.rc")"
+    rm -f "$B/outbox/$id.out" "$B/outbox/$id.rc"
+    exit "$rc"
+  fi
+  sleep 0.3
+done
+echo "[dshx] 超时：Termux 里的 dsh-bridge-agent 没在跑？" >&2
+exit 124

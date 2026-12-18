@@ -1,0 +1,15 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# 用法: termux-call-go '命令'   —— 交给 dsh-go 的 Ubuntu 执行
+B="$HOME/storage/shared/Download/DSH-Go/bridge"
+mkdir -p "$B"/{go,gooutbox}
+id="$(date +%s)-$RANDOM"
+printf '%s\n' "$*" > "$B/go/$id.req"
+i=0; while [ $i -lt 120 ]; do
+  [ -f "$B/gooutbox/$id.rc" ] && break
+  sleep 1; i=$((i+1))
+done
+if [ -f "$B/gooutbox/$id.rc" ]; then
+  cat "$B/gooutbox/$id.out"; rc=$(cat "$B/gooutbox/$id.rc")
+  rm -f "$B/gooutbox/$id.out" "$B/gooutbox/$id.rc"; exit "$rc"
+fi
+echo "[timeout] dsh-go agent 未运行" >&2; exit 124
