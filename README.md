@@ -162,3 +162,33 @@ git config --global url."ssh://git@ssh.github.com:443/".insteadOf "git@github.co
 ```
 
 或直接 `git clone https://github.com/tsjy-cpu/dsh-go-termux-bridge.git`。
+
+---
+
+## 在 dsh-go 的 Ubuntu 里直接操作 GitHub（不走 Termux）
+
+dsh-go 的 Ubuntu 环境如果访问不了 `github.com:443`，可走 GitHub 的 SSH 443 端口：
+
+```sshconfig
+# ~/.ssh/config
+Host github.com
+  HostName ssh.github.com
+  Port 443
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+```
+
+配置好密钥后验证：
+
+```bash
+ssh -T git@github.com
+# Hi <user>! You've successfully authenticated...
+git clone git@github.com:<user>/dsh-go-termux-bridge.git
+```
+
+以后在 Ubuntu 里改完直接：
+
+```bash
+git add -A && git commit -m "..." && git push
+```
