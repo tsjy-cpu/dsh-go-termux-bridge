@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # 在 Termux 里执行一次：
-#   git clone https://github.com/<you>/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
+#   git clone https://github.com/tsjy-cpu/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
 #   bash ~/dsh-go-termux-bridge/termux/termux-setup.sh
 set -e
 

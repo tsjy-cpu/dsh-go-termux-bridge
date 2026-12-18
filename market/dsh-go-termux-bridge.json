@@ -1,0 +1,17 @@
+{
+  "name": "dsh-go-termux-bridge",
+  "version": "0.1.0",
+  "title": {
+    "zh": "Termux 互通桥",
+    "en": "Termux Bridge"
+  },
+  "summary": {
+    "zh": "不用 SSH，让 dsh-go 与 Termux 双向执行命令、共享文件与设备能力",
+    "en": "No-SSH bidirectional bridge between dsh-go and Termux over shared storage"
+  },
+  "category": "communication",
+  "tags": ["android", "remote"],
+  "keywords": ["termux", "android", "bridge", "dsh-go", "no-ssh"],
+  "screenshots": [],
+  "homepage": "https://github.com/tsjy-cpu/dsh-go-termux-bridge"
+}

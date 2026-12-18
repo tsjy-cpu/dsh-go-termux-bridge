@@ -192,3 +192,26 @@ git clone git@github.com:<user>/dsh-go-termux-bridge.git
 ```bash
 git add -A && git commit -m "..." && git push
 ```
+
+---
+
+## 从插件市场 / npm 安装（推荐）
+
+插件市场只接收已发布到 npm 的 DSH bundle，本仓库根目录已按此打包，包名 `dsh-go-termux-bridge`。
+
+1. 在 DSH Go：**设置 → 插件 → 插件市场 → DSH Go 市场**，搜索「Termux 互通桥」并安装到本机，然后重启引擎。
+2. 安装后插件会把 Termux 侧脚本写到 `/sdcard/Download/DSH-Go/bridge/`，并自动拉起 Ubuntu 侧 agent。
+3. 在 Termux 里执行一次（安装 Termux 侧 agent）：
+
+   ```bash
+   bash ~/storage/shared/Download/DSH-Go/bridge/termux-setup.sh
+   ```
+
+4. 需要开机自启时安装 **Termux:Boot** 并打开一次；不需要则每次重启后打开一次 Termux 也会自动拉起。
+5. 验证：在 dsh-go 里执行 `dshx 'termux-battery-status'`。
+
+命令行安装同样可以：
+
+```bash
+dsh plugin --profile web add dsh-go-termux-bridge
+```

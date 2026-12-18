@@ -1,0 +1,63 @@
+{
+  "name": "dsh-go-termux-bridge",
+  "version": "0.1.0",
+  "description": "No-SSH bidirectional bridge between dsh-go (proot Ubuntu) and Termux over Android shared storage",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "termux",
+    "dsh-go/dsh-go-bridge-agent",
+    "dsh-go/dshx",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "termux",
+    "android",
+    "bridge",
+    "no-ssh"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Termux 互通桥",
+      "en": "Termux Bridge"
+    },
+    "icon": "terminal",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "bridge",
+          "icon": "terminal"
+        }
+      ],
+      "panels": [
+        {
+          "id": "bridge_help",
+          "title": {
+            "zh": "Termux 桥接",
+            "en": "Termux Bridge"
+          },
+          "icon": "terminal",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  }
+}
