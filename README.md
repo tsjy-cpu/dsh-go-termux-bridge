@@ -39,6 +39,27 @@ dshx '命令'
 
 ---
 
+
+## 测试截图（真实运行输出）
+
+以下截图由本机实际执行 `dshx` / `termux-call-go` 的输出渲染而来（2026-12-18，小米 2201122C / Android 15 / Termux 0.118.3.70）：
+
+**dsh-go → Termux：读取 termux-api 电池状态**
+
+![dshx battery](docs/screenshots/01-dshx-battery.png)
+
+**dsh-go → Termux：设备信息、内核、包数量与存储**
+
+![dshx device](docs/screenshots/02-dshx-device.png)
+
+**双向链路：dsh-go → Termux → termux-call-go → dsh-go**
+
+![reverse chain](docs/screenshots/03-reverse-chain.png)
+
+**Termux 侧：termux-services 监管 + 反向调用 dsh-go**
+
+![termux service](docs/screenshots/04-termux-service.png)
+
 ## 目录结构
 
 ```
