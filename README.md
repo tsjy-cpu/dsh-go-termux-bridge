@@ -63,7 +63,7 @@ dsh-go/                    # 装到 dsh-go 的 Ubuntu
 
 ```bash
 pkg install -y git
-git clone https://github.com/<you>/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
+git clone https://github.com/tsjy-cpu/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
 bash ~/dsh-go-termux-bridge/termux/termux-setup.sh
 ```
 
@@ -81,7 +81,7 @@ bash ~/dsh-go-termux-bridge/termux/termux-setup.sh
 ### 2. dsh-go 侧（Ubuntu）
 
 ```bash
-git clone https://github.com/<you>/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
+git clone https://github.com/tsjy-cpu/dsh-go-termux-bridge.git ~/dsh-go-termux-bridge
 bash ~/dsh-go-termux-bridge/dsh-go/install.sh
 ```
 
@@ -152,3 +152,13 @@ termux-call-go 'dsh --version'
 ## License
 
 MIT
+
+## 网络提示
+
+如果所在网络访问不了 `github.com`，可让 git 走 SSH 443 端口（`ssh.github.com`）：
+
+```bash
+git config --global url."ssh://git@ssh.github.com:443/".insteadOf "git@github.com:"
+```
+
+或直接 `git clone https://github.com/tsjy-cpu/dsh-go-termux-bridge.git`。
